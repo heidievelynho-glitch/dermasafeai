@@ -8,7 +8,9 @@ import os
 import base64
 from PIL import Image
 from groq import Groq
+from dotenv import load_dotenv
 
+load_dotenv()
 # =========================================================================
 # 🔑 SAFE SECURE API CONFIGURATION
 # Pulls dynamically from secrets or environment variables without crashing.
@@ -160,10 +162,24 @@ st.markdown("""
         border-bottom: 4px solid #8cd6b7 !important;
     }
     
+    /* Updated clean layout style targets for standard dropdown boxes */
     div[data-baseweb="select"] {
-        background-color: #fcfbf5 !important;
-        border: 2px solid #cbdcd0 !important;
-        border-radius: 10px !important;
+        background-color: transparent !important;
+        border: none !important;
+        border-radius: 0px !important;
+    }
+    
+    div[data-baseweb="select"] > div {
+        background-color: transparent !important;
+        border-radius: 0px !important;
+        box-shadow: none !important;
+    }
+
+    /* Style rule overrides to remove inner selected item pill highlights */
+    div[role="button"][tabindex="0"] {
+        background-color: transparent !important;
+        border-radius: 0px !important;
+        border: none !important;
     }
     
     input, textarea, select {
